@@ -6,13 +6,11 @@ Show one action and what happens next. On desktop, a cursor approaches a button,
 
 Reuse the icons, labels, and motion people recognize. Simplify the surroundings so the action is easy to follow. Give the illustration its own state so it can play without changing anything in the app.
 
+**Your product sets the visual style.** The skill works across frameworks and requires no runtime dependencies. The example below is one interpretation.
+
 ## Install
 
-Download or clone this repository into the skills directory used by your agent. Keep `SKILL.md` at the root of the `interface-illustration` folder.
-
-```sh
-git clone https://github.com/kerns/interface-illustration.git
-```
+[Download the skill](https://github.com/kerns/interface-illustration/releases/latest/download/interface-illustration.zip) and extract the `interface-illustration` folder into your agent’s skills directory. Keep `SKILL.md` at the root of that folder.
 
 ## Try it in your project
 
@@ -20,6 +18,10 @@ git clone https://github.com/kerns/interface-illustration.git
 
 The [skill](SKILL.md) includes guidance on [sharing components](references/composition.md), [input and timing](references/input.md), and [testing the demonstration](references/checks.md).
 
-## Optional example
+## Optional example · Field notes
 
-Open [Field notes](references/field-notes.html) in a browser after downloading the repository. Keep the adjacent `vendor` folder with it. Choose **How to use** to see how to read a note, save it and find it again. The guide follows your input. Swipe or choose a dot to stay on a step. The example bundles [Embla Carousel](https://www.embla-carousel.com/) with its MIT notice and runs offline without a build. Change the bookmark in `saveFace` and reload to see how one change updates both the real button and its illustration.
+[Download the standalone demo](https://github.com/kerns/interface-illustration/releases/latest/download/field-notes.html) and open it in a browser. Choose **How to use** to see a note unfold, get bookmarked and appear under Saved. Try saving a different note first. Playing the guide leaves your choice alone.
+
+Field notes uses a white dialog, three dots and [Embla Carousel](https://www.embla-carousel.com/). Those choices belong to this example. The skill download contains no demo code or carousel library.
+
+To explore the [example source](examples/field-notes.html), keep its adjacent `vendor` folder in place. Change the bookmark in `saveFace` and reload to see one edit update both the real button and the illustration. The [bundled library](examples/vendor/embla-carousel.umd.js) includes its MIT notice.

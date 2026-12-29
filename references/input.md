@@ -30,6 +30,6 @@ For a first timing study, allow roughly half a second to orient, a third of a se
 
 ## When several gestures form a story
 
-A carousel can act as the state controller. Prefer the host’s existing primitive. With Embla, derive the lesson and active dot from the selected snap. Use the same selection path for swipes, dots, arrow keys and timed changes. Give each lesson a complete starting state so readers can enter it directly. Keep gesture coordinates relative to the moving slide, or wait until it settles.
+Choose the simplest way to move between lessons. A single scene can change state in place. If swiping between scenes is useful, reuse the host’s carousel when available. Derive the active lesson and navigation from the same state. Keep gesture coordinates relative to the moving scene or wait for it to settle. Avoid letting carousel gestures compete with a drag the reader is meant to practice.
 
-The Field notes example gives each gesture seven seconds including a quiet hold on its result. Tune dwell time to the lesson. A manual selection stops automatic advancement and choosing the current dot repeats that gesture. Offer keyboard access and meaningful names even if only dots are visible. With reduced motion, let the reader step through still results. Keep carousel gestures separate from any simulated drag inside the drawing.
+Give each lesson a complete starting state so readers can enter it directly. Tune the time on each step to the gesture and the time needed to see the result. Let manual navigation stop automatic advancement. Support keyboard access and meaningful names even if only dots are visible. With reduced motion, let the reader step through still results.

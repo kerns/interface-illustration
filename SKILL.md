@@ -7,6 +7,12 @@ description: Design, implement, or review simplified animated demonstrations of 
 
 Make a small, recognizable version of the product that teaches one action and shows its consequence. A reader should be able to close the guide and find the same control immediately.
 
+## Follow the host product
+
+This skill teaches a method. It prescribes no visual style, layout, framework or library. Start from the host’s typography, colors, shapes, controls and motion. Follow the user’s art direction where given. If the visual direction is open, choose one that fits the audience and task.
+
+Treat every example as one interpretation. Do not copy the Field notes palette, artwork, dialog, dots or timing by default. Its use of Embla is optional. Prefer existing project tools and introduce a dependency only when the requested interaction justifies it. A single gesture may need no navigation at all.
+
 ## Find the lesson
 
 - Follow the real interaction from the starting state through input to the visible result. Inspect the host at the size where the lesson will appear. Check for alternate layouts, disabled states and differences in touch behavior. If you have only a reference, identify any assumptions that affect what you teach.
@@ -17,7 +23,7 @@ Make a small, recognizable version of the product that teaches one action and sh
 
 Try the lesson without its caption. Can a viewer see where the gesture starts, what changes and where the result goes? Make the proof visible first. For example, let a saved count rise and then open the collection to reveal the same item. Use words for outcomes the drawing cannot show, unfamiliar controls or distinctions that are easy to miss. Preserve an equivalent text explanation for assistive technology.
 
-Keep the guide’s navigation visually distinct from the controls it depicts. For short sequences, consider a row of dots outside the drawing with descriptive accessible names. If a reader needs to jump directly to a named topic, labels can be worth the space. See [Input and timing](references/input.md) for staging several gestures as a carousel.
+Keep the guide’s navigation visually distinct from the controls it depicts. Choose navigation to suit the task. Named steps help someone find a topic. For a short sequence, a small indicator may be enough. Give each control an accessible name. See [Input and timing](references/input.md) for multi-step lessons.
 
 ## Draw for recognition
 
@@ -51,8 +57,6 @@ Read [Input and timing](references/input.md) when staging gestures, hybrid devic
 Use one playback owner. Stop work on close, unmount or a hidden page. Cancel obsolete callbacks when a reader skips, replays or changes mode. Let readers stop automatic advancement by choosing a step. Keep a way to revisit each gesture. Under reduced motion, show the informative still or manually stepped before and after states. Remove autoplay, travel, pulse and incidental animation inside reused components.
 
 Make the illustration inert and omit decorative cues from the accessibility tree. Keep captions, equivalent instructions and real controls accessible, localized and keyboard operable. Avoid repeated announcements on every loop. Give readers the complete instruction even if the animation never runs.
-
-For a working example, open [Field notes](references/field-notes.html) locally. Open “How to use” with a mouse or touchscreen. Follow one note as it unfolds, gets bookmarked and appears under Saved. The real list and the drawing share the expansion motion, bookmark button face and filter labels. Their selections are independent.
 
 ## Prove it works
 
