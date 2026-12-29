@@ -1,361 +1,768 @@
 <!doctype html>
 <html lang="en">
-  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Field notes · Interface Illustration</title>
-  <style>
-    * {
-      box-sizing: border-box;
-    }
-    body {
-      font: 16px/1.45 system-ui;
-      color: #17221e;
-      background: #f8f6f0;
-      margin: 6vw auto;
-      padding: 16px;
-      max-width: 620px;
-    }
-    header,
-    article {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    article {
-      border-block: 1px solid #bebeb4;
-      padding: 22px 0;
-    }
-    button {
-      color: inherit;
-      background: transparent;
-      border: 0;
-      cursor: pointer;
-      font: inherit;
-    }
-    .save {
-      border: 1px solid #abb8af;
-      border-radius: 12px;
-      min-height: 44px;
-      padding: 8px 12px;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      transition: background 0.16s;
-    }
-    .save svg {
-      height: 20px;
-      width: 18px;
-      flex-shrink: 0;
-      fill: none;
-      stroke: currentColor;
-      stroke-width: 1.6;
-    }
-    @media (hover: hover) {
-      .save:hover {
-        background: #e2eadf;
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Field notes</title>
+    <style>
+      * {
+        box-sizing: border-box;
       }
-    }
-    .save.aimed {
-      background: #e2eadf;
-    }
-    aside {
-      font-size: 14px;
-      color: #46534a;
-      margin-top: 24px;
-    }
-    select {
-      font: inherit;
-      background: transparent;
-      color: inherit;
-      padding: 8px;
-      border: 1px solid #abb8af;
-      border-radius: 8px;
-    }
-    #help {
-      text-decoration: underline;
-      text-underline-offset: 4px;
-      min-height: 44px;
-    }
-    #help:hover {
-      color: #235c46;
-    }
-    @media (max-width: 370px) {
+      body {
+        margin: 0;
+        color: #222f29;
+        background: #f6f5ee;
+        font:
+          15px/1.45 -apple-system,
+          BlinkMacSystemFont,
+          'Segoe UI',
+          sans-serif;
+      }
+      button,
+      input {
+        font: inherit;
+        color: inherit;
+      }
+      button {
+        border: 0;
+        background: none;
+        padding: 0;
+        cursor: pointer;
+      }
+      button:focus-visible,
+      input:focus-visible {
+        outline: 2px solid #347659;
+        outline-offset: 3px;
+      }
+      svg {
+        display: block;
+        flex: none;
+      }
+      main {
+        width: min(100%, 720px);
+        margin: clamp(12px, 5vw, 60px) auto;
+        padding: 0 24px;
+      }
+      header,
+      .toolbar,
+      .entry,
+      .save,
+      .find,
+      .tabs,
+      .help,
+      .titlebar,
+      .tabs button,
+      .group,
+      .illustration {
+        display: flex;
+        align-items: center;
+      }
+      header,
+      .toolbar,
+      .titlebar {
+        justify-content: space-between;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
       h1 {
-        font-size: 25px;
+        font:
+          normal clamp(36px, 6.6vw, 48px)/1.14 Georgia,
+          serif;
+        letter-spacing: -0.05em;
       }
-    }
-    .save:active,
-    .save.down {
-      transform: scale(0.97);
-    }
-    .save[aria-pressed='true'] {
-      color: white;
-      background: #235c46;
-      border-color: #235c46;
-    }
-    .save[aria-pressed='true'] svg {
-      fill: currentColor;
-    }
-    dialog {
-      width: min(420px, calc(100% - 24px));
-      padding: 0;
-      color: inherit;
-      background: #f8f6f0;
-      border: 0;
-      border-radius: 20px;
-      box-shadow: 0 16px 70px #17221e30;
-    }
-    dialog::backdrop {
-      background: #17221e57;
-    }
-    dialog form {
-      display: flex;
-      justify-content: flex-end;
-      padding: 8px 8px 0;
-    }
-    dialog button {
-      min-width: 44px;
-      min-height: 44px;
-      border-radius: 12px;
-    }
-    dialog button:hover {
-      background: #e2eadf;
-    }
-    dialog form button {
-      font-size: 24px;
-    }
-    h2,
-    #instruction,
-    #scene {
-      margin: 0 5%;
-    }
-    #instruction {
-      margin-block: 6px 22px;
-      color: #46534a;
-      overflow-wrap: anywhere;
-    }
-    #scene {
-      position: relative;
-      padding-bottom: 24px;
-      pointer-events: none;
-      overflow: hidden;
-    }
-    #scene article {
-      border-bottom: 0;
-    }
-    #scene article > div {
-      min-width: 4em;
-    }
-    #example {
-      cursor: default;
-      overflow-wrap: anywhere;
-      min-width: 0;
-    }
-    #cue {
-      position: absolute;
-      top: 0;
-      left: 0;
-      pointer-events: none;
-    }
-    #cue svg {
-      display: block;
-      filter: drop-shadow(0 1px 2px #17221e45);
-    }
-    #cue.touch svg {
-      display: none;
-    }
-    #cue.touch::before {
-      content: '';
-      display: block;
-      width: 34px;
-      height: 34px;
-      transform: translate(-50%, -50%);
-      background: #28584155;
-      border: 2px solid #fff;
-      border-radius: 50%;
-      box-shadow: 0 0 0 1px #17221e75;
-    }
-    dialog footer {
-      display: flex;
-      justify-content: flex-end;
-      padding: 12px 5%;
-      border-top: 1px solid #bebeb4;
-    }
-    #replay {
-      padding-inline: 16px;
-      background: #235c46;
-      color: white;
-    }
-    @media (max-width: 480px) {
-      #replay {
+      .help {
+        gap: 7px;
+        min-height: 44px;
+        font-size: 14px;
+        color: #40584c;
+        font-weight: 500;
+      }
+      .help svg {
+        width: 18px;
+        height: 18px;
+      }
+      .toolbar {
+        gap: 12px;
+        border-bottom: 1px solid #cbd1c7;
+        margin-top: 24px;
+      }
+      .tabs {
+        gap: 24px;
+      }
+      .tabs button {
+        position: relative;
+        gap: 7px;
+        white-space: nowrap;
+        min-height: 52px;
+        color: #5a685f;
+        font-size: 14px;
+        font-weight: 500;
+      }
+      .tabs button[aria-pressed='true'] {
+        color: #1e5741;
+        font-weight: 600;
+      }
+      .tabs button[aria-pressed='true']::after {
+        content: '';
+        position: absolute;
+        bottom: -1px;
         width: 100%;
+        height: 2px;
+        background: currentColor;
       }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      #example {
-        transition: none;
+      .count {
+        font-size: 12px;
+        line-height: 20px;
+        min-width: 20px;
+        text-align: center;
+        border-radius: 6px;
+        background: #e6e9df;
+        color: #43584d;
+        font-variant-numeric: tabular-nums;
       }
-    }
-  </style>
-  <header>
-    <h1>Field notes</h1>
-    <button id="help">How to save</button>
-  </header>
-  <article>
-    <div><strong>Marsh birds</strong><br />Illustrated list</div>
-    <div id="mount"></div>
-  </article>
-  <aside>
-    <label
-      >Demonstrate with
-      <select id="input-mode">
-        <option value="auto">My input</option>
-        <option value="mouse">Mouse</option>
-        <option value="touch">Touch</option>
-      </select></label
-    >
-    <p>
-      Choose <strong>How to save</strong> to watch the guide. Try saving the note first. Playing the
-      guide leaves your choice alone.
-    </p>
-  </aside>
-  <dialog id="guide" aria-labelledby="lesson" aria-describedby="instruction">
-    <form method="dialog"><button aria-label="Close" autofocus>×</button></form>
-    <h2 id="lesson">How to save</h2>
-    <p id="instruction"></p>
-    <div id="scene" inert aria-hidden="true">
-      <article>
-        <div><strong>Marsh birds</strong><br />Illustrated list</div>
-        <span class="save" id="example"></span>
-      </article>
-      <div id="cue" hidden>
-        <svg width="24" height="28" viewBox="0 0 24 28">
-          <path
-            d="M2 2L21 15L13 16L18 24L13 26L9 18L3 24Z"
-            fill="#17221e"
-            stroke="white"
-            stroke-width="2"
-            stroke-linejoin="round"
-          />
-        </svg>
-      </div>
-    </div>
-    <footer><button id="replay">Replay</button></footer>
-  </dialog>
-  <script>
-    const labels = ['Save', 'Saved']
-    // The interactive control and the inert drawing share this face.
-    function saveFace(saved) {
-      return (
-        '<svg viewBox="0 0 18 20" aria-hidden="true"><path d="M3 2H15V18L9 14L3 18Z"/></svg>' +
-        labels[Number(saved)]
-      )
-    }
-    let saved = false
-    const control = document.createElement('button')
-    control.className = 'save'
-    function paint() {
-      control.innerHTML = saveFace(saved)
-      control.setAttribute('aria-pressed', String(saved))
-    }
-    control.onclick = () => {
-      saved = !saved
-      paint()
-    }
-    document.querySelector('#mount').append(control)
-    paint()
-
-    const guide = document.querySelector('#guide')
-    const scene = document.querySelector('#scene')
-    const example = document.querySelector('#example')
-    const cue = document.querySelector('#cue')
-    const replay = document.querySelector('#replay')
-    const instruction = document.querySelector('#instruction')
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)')
-    const fine = matchMedia('(hover: hover) and (pointer: fine)')
-    // Playback owns its clock and selection. It never clicks the host button.
-    let frame, mouse, after
-
-    function showExample(next) {
-      if (after === next) return
-      after = next
-      example.innerHTML = saveFace(next)
-      example.setAttribute('aria-pressed', String(next))
-    }
-    function stop() {
-      cancelAnimationFrame(frame)
-      cue.hidden = true
-      example.classList.remove('aimed', 'down')
-    }
-    function still(next) {
-      stop()
-      showExample(next)
-      replay.textContent = reduced.matches ? (next ? 'Show before' : 'Show result') : 'Replay'
-    }
-    function play(event) {
-      if (!guide.open) return
-      const mode = document.querySelector('#input-mode').value
-      if (mode !== 'auto') mouse = mode === 'mouse'
-      else if (event?.pointerType) mouse = event.pointerType === 'mouse'
-      else if (event?.target !== replay) mouse = fine.matches
-      cue.classList.toggle('touch', !mouse)
-      if (reduced.matches || document.hidden) {
-        still(reduced.matches && event?.target === replay ? !after : true)
-        return
+      .find {
+        gap: 8px;
+        color: #627167;
+        min-height: 36px;
+        margin-bottom: 3px;
       }
-      still(false)
-      const start = performance.now()
-      function tick(now) {
-        if (!guide.open || document.hidden) return stop()
-        const t = now - start
-        const down = t >= 1100 && t < 1270
-        showExample(t >= 1270)
-        example.classList.toggle('down', down)
-        if (t >= 1960) return stop()
-        cue.hidden = mouse ? t < 400 : t < 1100 || t >= 1470
-        if (!cue.hidden) {
-          const area = scene.getBoundingClientRect()
-          const box = example.getBoundingClientRect()
-          const progress = (from, duration) => Math.min(1, Math.max(0, (t - from) / duration))
-          const ease = (x) => x * x * (3 - 2 * x)
-          const away = mouse ? 1 - ease(progress(460, 400)) + ease(progress(1470, 360)) : 0
-          const x = (mouse ? box.right - 22 : box.left + 22) - away * 83
-          const y = box.top + box.height / 2 + (mouse ? 5 : 0) + away * 34
-          example.classList.toggle('aimed', mouse && x >= box.left && y <= box.bottom)
-          const scale = mouse
-            ? down
-              ? 0.86
-              : 1
-            : 1 - 0.25 * ease(progress(1100, 150)) + 0.32 * ease(progress(1270, 200))
-          // The arrow path starts at (2, 2). The contact disc is centered by CSS.
-          const tip = mouse ? 2 : 0
-          cue.style.transformOrigin = tip + 'px ' + tip + 'px'
-          cue.style.transform = `translate(${x - area.left - tip}px,${y - area.top - tip}px) scale(${scale})`
-          cue.style.opacity = mouse
-            ? Math.min(progress(400, 100), 1 - progress(1810, 150))
-            : 1 - progress(1270, 200)
+      .find input {
+        width: 125px;
+        min-width: 0;
+        background: transparent;
+        border: 0;
+        padding: 4px 0;
+        font-size: 14px;
+      }
+      .find input::placeholder {
+        color: inherit;
+      }
+      .entry {
+        gap: 18px;
+        padding: 17px 0;
+        border-bottom: 1px solid #daded4;
+      }
+      .open {
+        flex: 1;
+        min-width: 0;
+        text-align: left;
+        display: flex;
+        align-items: center;
+        gap: 18px;
+      }
+      .thumb {
+        width: 110px;
+        border-radius: 7px;
+        overflow: hidden;
+      }
+      .meta {
+        color: #607166;
+        font-size: 12px;
+        display: block;
+        margin-bottom: 3px;
+        letter-spacing: 0.01em;
+      }
+      .name {
+        font:
+          normal 23px/1.15 Georgia,
+          serif;
+        letter-spacing: -0.025em;
+        display: block;
+      }
+      .where {
+        display: block;
+        margin-top: 4px;
+        font-size: 13px;
+        color: #506054;
+      }
+      .save {
+        justify-content: center;
+        gap: 6px;
+        min-height: 38px;
+        min-width: 92px;
+        padding: 0 11px;
+        background: #ffffff75;
+        color: #244f3c;
+        border: 1px solid #b9c9bc;
+        font-size: 14px;
+        font-weight: 550;
+        border-radius: 9px;
+        white-space: nowrap;
+        transition:
+          background 0.16s,
+          transform 0.12s;
+      }
+      .save svg {
+        height: 17px;
+        width: 15px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.75;
+      }
+      @media (hover: hover) {
+        .save:hover {
+          background: #dcebe1;
         }
+        .open:hover .name,
+        .help:hover {
+          text-decoration: underline;
+          text-underline-offset: 3px;
+        }
+        .close:hover {
+          background: #f1f3f1;
+        }
+      }
+      .save.aimed {
+        background: #dcebe1;
+      }
+      .save:active,
+      .save.down {
+        transform: scale(0.96);
+      }
+      .save[aria-pressed='true'] {
+        background: #205942;
+        border-color: #205942;
+        color: white;
+      }
+      .save[aria-pressed='true'] svg {
+        fill: currentColor;
+      }
+      .detail {
+        margin: 0;
+        padding: 18px 0 22px 128px;
+        font:
+          18px/1.55 Georgia,
+          serif;
+        border-bottom: 1px solid #cbd1c7;
+      }
+      .entry:has([aria-expanded='true']) {
+        border-color: transparent;
+        padding-bottom: 0;
+      }
+      .empty {
+        padding: 42px 0;
+        text-align: center;
+        color: #506054;
+      }
+      dialog {
+        border: none;
+        background: white;
+        color: #1c2923;
+        padding: 26px 26px 22px;
+        width: min(410px, calc(100% - 28px));
+        border-radius: 20px;
+        box-shadow: 0 18px 70px #112c2030;
+        overflow: auto;
+      }
+      dialog::backdrop {
+        background: #152c2380;
+      }
+      h2:focus {
+        outline: none;
+      }
+      h2 {
+        font-size: 23px;
+        font-weight: 650;
+        letter-spacing: -0.035em;
+        line-height: 1.25;
+      }
+      .close {
+        display: grid;
+        place-items: center;
+        width: 40px;
+        height: 40px;
+        margin: -7px -9px -7px 8px;
+        border-radius: 50%;
+        color: #526057;
+      }
+      #instruction {
+        margin-top: 7px;
+        font-size: 15px;
+        color: #56645e;
+        line-height: 1.45;
+        text-wrap: pretty;
+      }
+      #scene {
+        position: relative;
+        isolation: isolate;
+        margin-top: 20px;
+        overflow: hidden;
+        border-radius: 12px;
+        background: #f0f4f1;
+        height: 188px;
+        user-select: none;
+        pointer-events: none;
+      }
+      .sketch {
+        display: grid;
+        gap: 9px;
+        position: absolute;
+        inset: 0 6%;
+        align-content: center;
+        mask-image: linear-gradient(transparent, #000 29%, #000 71%, transparent);
+      }
+      .illustration {
+        gap: 13px;
+        background: #fff;
+        border: 1px solid #dce5df;
+        border-radius: 11px;
+        padding: 14px;
+        min-height: 76px;
+      }
+      .illustration:nth-child(2) {
+        box-shadow:
+          0 3px 8px #1738270a,
+          0 1px 2px #17382708;
+      }
+      .illustration svg.land {
+        width: 45px;
+        height: 43px;
+        border-radius: 5px;
+      }
+      .lines {
+        display: grid;
+        gap: 7px;
+        flex: 1;
+      }
+      .lines i,
+      .ghost {
+        background: #d4dfd9;
+        border-radius: 4px;
+        height: 6px;
+      }
+      .lines i:first-child {
+        width: 83%;
+      }
+      .lines i:last-child {
+        width: 60%;
+        height: 5px;
+        background: #e5ebe7;
+      }
+      .ghost {
+        width: 76px;
+        height: 29px;
+        background: #edf2ef;
+      }
+      #cue {
+        position: absolute;
+        top: 0;
+        left: 0;
+        pointer-events: none;
+      }
+      #cue svg {
+        filter: drop-shadow(0 1px 2px #14312235);
+      }
+      #cue.touch svg {
+        display: none;
+      }
+      #cue.touch::before {
+        content: '';
+        display: block;
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        border: 2px solid white;
+        box-shadow: 0 0 0 1px #18352b77;
+        background: #246c535e;
+        transform: translate(-50%, -50%);
+      }
+      @media (max-width: 540px) {
+        main {
+          padding: 0 16px;
+        }
+        .tabs {
+          gap: 16px;
+        }
+        .find input {
+          font-size: 16px;
+          width: 87px;
+        }
+        .find {
+          gap: 5px;
+        }
+        .toolbar {
+          margin-top: 14px;
+        }
+        .thumb {
+          width: 71px;
+          height: 76px;
+        }
+        .name {
+          font-size: 19px;
+        }
+        .meta,
+        .where {
+          font-size: 12px;
+        }
+        .open,
+        .entry {
+          gap: 11px;
+        }
+        .entry {
+          padding: 14px 0;
+        }
+        .save {
+          min-width: 80px;
+          padding: 0 8px;
+          gap: 4px;
+          font-size: 13px;
+          min-height: 42px;
+        }
+        .detail {
+          padding-left: 0;
+        }
+        .help {
+          font-size: 13px;
+          gap: 5px;
+        }
+        .tabs button {
+          gap: 5px;
+        }
+        .find input::placeholder {
+          font-size: 13px;
+        }
+      }
+      @media (max-width: 400px) {
+        dialog {
+          padding: 21px 18px 18px;
+        }
+        .illustration {
+          padding: 11px;
+          gap: 9px;
+        }
+        .illustration svg.land {
+          width: 36px;
+          height: 36px;
+        }
+        .thumb {
+          width: 58px;
+          height: 68px;
+        }
+        .tabs {
+          gap: 13px;
+        }
+        .find input {
+          width: 68px;
+        }
+        .entry,
+        .open {
+          gap: 9px;
+        }
+        .name {
+          font-size: 18px;
+        }
+        .where {
+          font-size: 11px;
+        }
+        .meta {
+          font-size: 11px;
+        }
+        .save {
+          min-width: 74px;
+        }
+        .find input::placeholder {
+          font-size: 12px;
+        }
+        .help {
+          font-size: 12px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .save {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Field notes</h1>
+        <button id="help" class="help" aria-haspopup="dialog">
+          <svg
+            viewBox="0 0 20 20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.55"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <circle cx="10" cy="10" r="8.2" />
+            <path d="M7.6 7.6a2.45 2.45 0 1 1 3.7 2.1Q10 10.4 10 11.6M10 14h.01" /></svg
+          >How to save
+        </button>
+      </header>
+      <div class="toolbar">
+        <div class="tabs" role="group" aria-label="Filter notes">
+          <button id="all" aria-pressed="true">All notes <span class="count"></span></button
+          ><button id="saved" aria-pressed="false">Saved <span class="count"></span></button>
+        </div>
+        <label class="find"
+          ><svg
+            width="17"
+            height="17"
+            viewBox="0 0 20 20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            aria-hidden="true"
+          >
+            <circle cx="8.4" cy="8.4" r="6.1" />
+            <path d="m13 13 5 5" /></svg
+          ><input id="query" type="search" aria-label="Search notes" placeholder="Search"
+        /></label>
+      </div>
+      <section id="notes" aria-label="Notes"></section>
+    </main>
+    <dialog id="guide" aria-labelledby="heading" aria-describedby="instruction">
+      <div class="titlebar">
+        <h2 id="heading" tabindex="-1" autofocus>How to save</h2>
+        <button class="close" aria-label="Close">
+          <svg
+            width="19"
+            height="19"
+            viewBox="0 0 20 20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="m4 4 12 12M4 16 16 4" />
+          </svg>
+        </button>
+      </div>
+      <p id="instruction"></p>
+      <div id="scene" inert aria-hidden="true">
+        <div class="sketch"></div>
+        <div id="cue" hidden>
+          <svg width="24" height="28" viewBox="0 0 24 28">
+            <path
+              d="M2 2L21 15L13 16L18 24L13 26L9 18L3 24Z"
+              fill="#19231e"
+              stroke="white"
+              stroke-width="2"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </div>
+      </div>
+    </dialog>
+    <script>
+      const $ = (s) => document.querySelector(s)
+      const notes = [
+        [
+          'Marsh birds',
+          'Reed beds',
+          '12 Oct',
+          'At first light a grey heron stepped out of the reeds. It stood so still that the ripples on the water reached the bank before it moved again.',
+        ],
+        [
+          'The pine trail',
+          'North woods',
+          '8 Oct',
+          'A carpet of needles softened the path. On the first bend, two small cones had been picked clean down to their stems.',
+        ],
+        [
+          'Low tide',
+          'West beach',
+          '3 Oct',
+          'The retreating water left channels in the sand. A line of tiny prints followed the edge of the deepest one.',
+        ],
+        [
+          'Over the ridge',
+          'High fell',
+          '26 Sep',
+          'Clouds lifted just before noon. For a few minutes the whole path was visible, all the way to the saddle.',
+        ],
+        [
+          'The last swallows',
+          'South meadow',
+          '19 Sep',
+          'Six swallows skimmed the grass at dusk. They gathered on the wire, then rose together and disappeared over the hill.',
+        ],
+      ]
+      const palettes = [
+        ['#e3eadc', '#f9f4d0', '#9cbab0', '#507f77', '#254e49'],
+        ['#e2e8d2', '#fff7cb', '#a7b799', '#597966', '#234f45'],
+        ['#fde2c3', '#fff3d3', '#a0bbc0', '#537e8b', '#24485b'],
+        ['#e0e6f4', '#fff4da', '#a8b1ce', '#616f94', '#353e62'],
+        ['#f5e1c2', '#fff4d6', '#ccaa72', '#958652', '#494f34'],
+      ]
+      function landscape(index) {
+        const [sky, sun, far, mid, ink] = palettes[index]
+        const bird = (x, y, k) =>
+          `<path transform="translate(${x} ${y})scale(${k})" d="M-10 -3Q-3 -3 0 2Q3 -3 10 -4Q4 -1 0 5Q-4 -1 -10 -3" fill="${ink}"/>`
+        const pine = (x, y, k, c) =>
+          `<path transform="translate(${x} ${y})scale(${k})" d="M0 0L-6 15L-3 14L-9 24L-5 23L-12 36H12L5 23L9 24L3 14L6 15Z" fill="${c}"/>`
+        const reeds = (x, y) =>
+          `<g transform="translate(${x} ${y})" stroke="${ink}" fill="none" stroke-linecap="round"><path d="M0 0q1 -16 -3 -28M1 0q0 -13 8 -20M0 0q0 -10 -9 -18"/><path d="m-3 -28 -1 -6" stroke-width="3"/></g>`
+        const details = [
+          `<path fill="${mid}" d="M0 62Q85 61 48 67T98 72L120 80H0Z"/>${reeds(19, 81)}${reeds(33, 88)}${reeds(104, 89)}${bird(51, 26, 0.86)}${bird(68, 18, 0.5)}`,
+          `${[12, 30, 51, 70, 89, 108].map((x, i) => pine(x, 24 + (i % 3) * 7, 1.3, mid)).join('')}<path fill="${ink}" d="M0 56Q100 86 120 47V80H0Z"/>${pine(22, 4, 2, ink)}${pine(46, 27, 1.6, ink)}${pine(98, 19, 1.7, ink)}`,
+          `<path fill="${mid}" d="M0 43H120V80H0Z"/><path fill="${sun}" d="M0 58Q88 54 94 58T0 70Z"/><path fill="${ink}" d="M0 30L23 38 29 47 50 53 0 56ZM120 57L96 62 65 65 53 72 0 80H120Z"/>${bird(68, 21, 0.58)}`,
+          `<path fill="${mid}" d="M0 65L63 13L103 64L120 40V80H0Z"/><path fill="${sun}" d="M39 33L63 13L83 38L62 25L58 34L54 28Z"/><path fill="${ink}" d="M0 40L42 61L120 32V80H0Z"/>`,
+          `<path fill="${mid}" d="M0 49Q80 82 120 40V80H0Z"/><path fill="${ink}" d="M0 72Q55 52 120 75V80H0Z"/>${bird(40, 25, 1.1)}${bird(61, 37, 0.8)}${bird(84, 17, 0.6)}`,
+        ][index]
+        return `<svg class="thumb" aria-hidden="true" viewBox="0 0 120 80" preserveAspectRatio="xMidYMid slice"><rect width="120" height="80" fill="${sky}"/><circle cx="${index === 3 ? 28 : 83}" cy="25" r="14" fill="${sun}"/><path fill="${far}" d="M0 40Q30 27 68 42T120 33V80H0Z"/>${details}</svg>`
+      }
+      const labels = ['Save', 'Saved']
+      function saveFace(on) {
+        return (
+          '<svg viewBox="0 0 18 20" aria-hidden="true"><path d="M3 3Q3 2 4 2H14Q15 2 15 3V18L9 14L3 18Z" stroke-linejoin="round"/></svg>' +
+          labels[Number(on)]
+        )
+      }
+      const saved = new Set([1])
+      const list = $('#notes')
+      let onlySaved = false
+      function render() {
+        $('#all .count').textContent = notes.length
+        $('#saved .count').textContent = saved.size
+        const search = $('#query').value.trim().toLowerCase()
+        list.innerHTML =
+          notes
+            .map(([title, place, date, body], i) => {
+              if ((onlySaved && !saved.has(i)) || !notes[i].join(' ').toLowerCase().includes(search))
+                return ''
+              return `<div class="entry"><button class="open" aria-expanded="false" aria-controls="text${i}">${landscape(i)}<span><span class="meta">${date}</span><span class="name">${title}</span><span class="where">${place}</span></span></button><button class="save" data-id="${i}" aria-label="Save ${title}" aria-pressed="${saved.has(i)}">${saveFace(saved.has(i))}</button></div><p class="detail" hidden id="text${i}">${body}</p>`
+            })
+            .join('') ||
+          '<p class="empty">' + (search ? 'No matching notes.' : 'No saved notes yet.') + '</p>'
+      }
+      list.onclick = (e) => {
+        const b = e.target.closest('button')
+        if (!b) return
+        if (b.matches('.open')) {
+          const detail = document.getElementById(b.getAttribute('aria-controls'))
+          detail.hidden = !detail.hidden
+          b.setAttribute('aria-expanded', String(!detail.hidden))
+        } else {
+          const id = Number(b.dataset.id)
+          if (saved.has(id)) saved.delete(id)
+          else saved.add(id)
+          if (onlySaved) {
+            render()
+            ;(list.querySelector('.save') || $('#saved')).focus()
+            return
+          }
+          b.setAttribute('aria-pressed', String(saved.has(id)))
+          b.innerHTML = saveFace(saved.has(id))
+          $('#saved .count').textContent = saved.size
+        }
+      }
+      for (const button of [$('#all'), $('#saved')])
+        button.onclick = () => {
+          onlySaved = button.id === 'saved'
+          $('#all').setAttribute('aria-pressed', String(!onlySaved))
+          $('#saved').setAttribute('aria-pressed', String(onlySaved))
+          render()
+        }
+      $('#query').oninput = render
+      render()
+      const guide = $('#guide'),
+        cue = $('#cue'),
+        scene = $('#scene')
+      $('.sketch').innerHTML = [false, true, false]
+        .map(
+          (active) =>
+            `<div class="illustration"><svg class="land" viewBox="0 0 44 42"><rect width="44" height="42" fill="#e1ebe4"/><circle cx="31" cy="12" r="5" fill="#fff"/><path d="M0 29L15 14L33 33L44 25V42H0" fill="#adc6b9"/><path d="M0 36Q19 37 44 17V42H0" fill="#86aa98"/></svg><span class="lines"><i></i><i></i></span>${active ? '<span class="save" id="example"></span>' : '<span class="ghost"></span>'}</div>`,
+        )
+        .join('')
+      const example = $('#example')
+      const reduced = matchMedia('(prefers-reduced-motion:reduce)')
+      let frame, mouse, after
+      function showExample(next) {
+        if (after === next) return
+        after = next
+        example.innerHTML = saveFace(next)
+        example.setAttribute('aria-pressed', String(next))
+      }
+      function stop() {
+        cancelAnimationFrame(frame)
+        cue.hidden = true
+        example.classList.remove('aimed', 'down')
+        showExample(true)
+      }
+      function play() {
+        if (reduced.matches || document.hidden) return stop()
+        const start = performance.now()
+        function tick(now) {
+          if (!guide.open || document.hidden) return stop()
+          const t = now - start
+          if (t > 2440) return stop()
+          const down = t >= 1280 && t < 1460
+          showExample(t >= 1460)
+          example.classList.toggle('down', down)
+          cue.hidden = mouse ? t < 350 : t < 1280 || t >= 1730
+          if (!cue.hidden) {
+            const area = scene.getBoundingClientRect(),
+              box = example.getBoundingClientRect()
+            const progress = (from, duration) => Math.min(1, Math.max(0, (t - from) / duration))
+            const ease = (x) => x * x * (3 - 2 * x)
+            const away = mouse ? 1 - ease(progress(400, 630)) + ease(progress(1660, 550)) : 0
+            const x = (mouse ? box.right - 22 : box.left + 20) - away * 102
+            const y = box.top + box.height / 2 + (mouse ? 7 : 0) + away * 45
+            example.classList.toggle('aimed', mouse && x >= box.left && y <= box.bottom)
+            const scale = mouse
+              ? down
+                ? 0.84
+                : 1
+              : 1 - 0.25 * ease(progress(1280, 160)) + 0.32 * ease(progress(1460, 270))
+            const tip = mouse ? 2 : 0
+            cue.style.transformOrigin = tip + 'px ' + tip + 'px'
+            cue.style.transform = `translate(${x - area.left - tip}px,${y - area.top - tip}px) scale(${scale})`
+            cue.style.opacity = mouse
+              ? Math.min(progress(350, 150), 1 - progress(2150, 290))
+              : 1 - progress(1460, 270)
+          }
+          frame = requestAnimationFrame(tick)
+        }
+        showExample(false)
         frame = requestAnimationFrame(tick)
       }
-      frame = requestAnimationFrame(tick)
-    }
-    document.querySelector('#help').onclick = (event) => {
-      instruction.textContent = `Choose ${labels[0]} beside a field note. The bookmark fills in and the button reads ${labels[1]}.`
-      guide.showModal()
-      play(event)
-    }
-    replay.onclick = play
-    guide.onclose = () => {
-      if (!guide.open) stop()
-    }
-    document.addEventListener('visibilitychange', () => {
-      if (guide.open && document.hidden) still(true)
-    })
-    reduced.onchange = () => {
-      if (guide.open) still(true)
-    }
-    fine.onchange = () => {
-      if (guide.open && !reduced.matches && !cue.hidden) play()
-    }
-  </script>
+      $('#help').onclick = (e) => {
+        mouse = e.pointerType
+          ? e.pointerType === 'mouse'
+          : matchMedia('(hover:hover) and (pointer:fine)').matches
+        cue.classList.toggle('touch', !mouse)
+        const verb = !e.detail ? 'Choose' : mouse ? 'Click' : 'Tap'
+        const [action, collection] = labels.map((label) => {
+          const word = document.createElement('strong')
+          word.textContent = label
+          return word
+        })
+        $('#instruction').replaceChildren(
+          verb + ' ',
+          action,
+          ' on a note. You’ll find it under ',
+          collection,
+          '.',
+        )
+        guide.showModal()
+        play()
+      }
+      $('.close').onclick = () => guide.close()
+      guide.onclose = () => {
+        if (!guide.open) stop()
+      }
+      guide.onclick = (e) => {
+        if (e.target === guide) {
+          const r = guide.getBoundingClientRect()
+          if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)
+            guide.close()
+        }
+      }
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden && guide.open) stop()
+      })
+      reduced.onchange = () => {
+        if (guide.open) stop()
+      }
+    </script>
+  </body>
 </html>
