@@ -1,31 +1,25 @@
 # Interface Illustration
 
-A Codex skill for making small, animated versions of your interface for onboarding and contextual help.
+An [Agent Skill](https://agentskills.io/) for creating small, animated versions of your interface for onboarding and contextual help.
 
-Imagine a guide that shows how to save a note. The reader sees the same bookmark icon and button label they use in the app. On desktop, an arrow moves into the button, the button responds to hover, and a click fills the bookmark. On touch, a disc appears at contact and lifts away. The reader’s own notes stay untouched.
+Show one action and what happens next. On desktop, a cursor approaches a button, the button responds to hover, and the cursor clicks. On a touchscreen, a small disc appears at contact and lifts away.
 
-The trick is deciding what to share. Reuse the parts people recognize, like icons, labels, formatting and motion. Draw just enough of the surrounding screen to orient them. Give the demonstration its own state so it can play, pause and reset independently.
-
-## Try the example
-
-Open [Field notes](references/field-notes.html) locally in a browser after downloading or cloning this repository. No build or dependencies are required. Choose **Mouse** or **Touch**, then **How to save**. Try saving the note yourself before replaying the guide.
-
-To see how the two views stay in sync, change the `labels` array or the bookmark in `saveFace`. Reload and compare the real button with the illustration.
+Reuse the icons, labels, and motion people recognize. Simplify the surroundings so the action is easy to follow. Give the illustration its own state so it can play without changing anything in the app.
 
 ## Install
 
-To install for your user account on macOS or Linux, clone the repository into your personal Codex skills directory.
+Download or clone this repository into the skills directory used by your agent. Keep `SKILL.md` at the root of the `interface-illustration` folder.
 
 ```sh
-git clone https://github.com/kerns/interface-illustration.git "${CODEX_HOME:-$HOME/.codex}/skills/interface-illustration"
+git clone https://github.com/kerns/interface-illustration.git
 ```
 
-Start a new Codex session in your project and try this prompt.
+## Try it in your project
 
-> Use $interface-illustration to show how to reorder a list. Reuse our actual drag handle. Show the difference between mouse and touch, keep my list unchanged, and make the lesson work with reduced motion.
+> Use the interface-illustration skill to show how to reorder a list. Reuse our actual drag handle. Show the difference between mouse and touch, keep my list unchanged, and make the lesson work with reduced motion.
 
-## How it works
+The [skill](SKILL.md) includes guidance on [sharing components](references/composition.md), [input and timing](references/input.md), and [testing the demonstration](references/checks.md).
 
-The [skill](SKILL.md) guides the agent through the real interaction, what to simplify, and how to verify the result. It includes notes on [sharing components](references/composition.md), [input and timing](references/input.md), and [testing the demonstration](references/checks.md).
+## Optional example
 
-The guidance works across frameworks. The example uses plain HTML, CSS and JavaScript.
+Open [Field notes](references/field-notes.html) locally in a browser. It runs without a build or dependencies. Change the bookmark in `saveFace` and reload to see how one change updates both the real button and its illustration.
