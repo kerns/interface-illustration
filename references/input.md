@@ -27,3 +27,9 @@ Measure after layout and fonts settle. Update on relevant size, scroll, content 
 Model meaningful states such as ready, aiming, down, released and settled. Derive visual state from the active phase. Capture the starting data once per pass. Use a single cancellable timeline or the host's motion system. Wait for required content before starting. Cancel on interruption and discard delayed work from the previous pass. When returning from a hidden page, hold a meaningful still with Replay or resume from a clean beat. Avoid racing through missed gestures or restarting a lesson the viewer paused. Keep outgoing scenes at their last frame until a crossfade ends.
 
 For a first timing study, allow roughly half a second to orient, a third of a second for pointer travel, a brief dwell, a short press, then a second or two to read. Tune at actual size. Product-specific delays, such as a hold threshold, take precedence. Hide the cue during reset. An instruction to drag twice should be distinguishable from a single drag replayed twice.
+
+## When several gestures form a story
+
+A carousel can act as the state controller. Prefer the host’s existing primitive. With Embla, derive the lesson and active dot from the selected snap. Use the same selection path for swipes, dots, arrow keys and timed changes. Give each lesson a complete starting state so readers can enter it directly. Keep gesture coordinates relative to the moving slide, or wait until it settles.
+
+The Field notes example gives each gesture seven seconds including a quiet hold on its result. Tune dwell time to the lesson. A manual selection stops automatic advancement and choosing the current dot repeats that gesture. Offer keyboard access and meaningful names even if only dots are visible. With reduced motion, let the reader step through still results. Keep carousel gestures separate from any simulated drag inside the drawing.

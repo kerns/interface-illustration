@@ -22,4 +22,4 @@ The [skill](SKILL.md) includes guidance on [sharing components](references/compo
 
 ## Optional example
 
-Open [Field notes](references/field-notes.html) locally in a browser. Choose **How to use** to see how to read a note, save it and find it again. The guide follows your input and runs without a build or dependencies. Change the bookmark in `saveFace` and reload to see how one change updates both the real button and its illustration.
+Open [Field notes](references/field-notes.html) in a browser after downloading the repository. Keep the adjacent `vendor` folder with it. Choose **How to use** to see how to read a note, save it and find it again. The guide follows your input. Swipe or choose a dot to stay on a step. The example bundles [Embla Carousel](https://www.embla-carousel.com/) with its MIT notice and runs offline without a build. Change the bookmark in `saveFace` and reload to see how one change updates both the real button and its illustration.

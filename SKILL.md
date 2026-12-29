@@ -13,6 +13,12 @@ Make a small, recognizable version of the product that teaches one action and sh
 - Write the action and payoff in one short sentence. Decide which visual detail proves it worked. For a pinned item, the proof might be that it stays selected after the pointer moves away.
 - Keep the requested fidelity. For a sketch, show the idea in context. For implementation, put it in the requested help or onboarding surface. For review, report drift and missing cues without editing.
 
+## Show, don’t tell
+
+Try the lesson without its caption. Can a viewer see where the gesture starts, what changes and where the result goes? Make the proof visible first. For example, let a saved count rise and then open the collection to reveal the same item. Use words for outcomes the drawing cannot show, unfamiliar controls or distinctions that are easy to miss. Preserve an equivalent text explanation for assistive technology.
+
+Keep the guide’s navigation visually distinct from the controls it depicts. For short sequences, consider dots above the drawing with descriptive accessible names. If a reader needs to jump directly to a named topic, labels can be worth the space. See [Input and timing](references/input.md) for staging several gestures as a carousel.
+
 ## Decide what stays real
 
 | Share with the product | Draw for the lesson | Keep private to playback |
@@ -36,7 +42,7 @@ Read [Input and timing](references/input.md) when staging gestures, hybrid devic
 
 ## Give the reader control
 
-Use one playback owner. Stop work on close, unmount or a hidden page. Cancel obsolete callbacks when a reader skips, replays or changes mode. Respect manual navigation and offer pause or replay for sustained motion. Under reduced motion, show the informative still or manually stepped before and after states. Remove autoplay, travel, pulse and incidental animation inside reused components.
+Use one playback owner. Stop work on close, unmount or a hidden page. Cancel obsolete callbacks when a reader skips, replays or changes mode. Let readers stop automatic advancement by choosing a step. Keep a way to revisit each gesture. Under reduced motion, show the informative still or manually stepped before and after states. Remove autoplay, travel, pulse and incidental animation inside reused components.
 
 Make the illustration inert and omit decorative cues from the accessibility tree. Keep captions, equivalent instructions and real controls accessible, localized and keyboard operable. Avoid repeated announcements on every loop. Give readers the complete instruction even if the animation never runs.
 
