@@ -17,7 +17,13 @@ Make a small, recognizable version of the product that teaches one action and sh
 
 Try the lesson without its caption. Can a viewer see where the gesture starts, what changes and where the result goes? Make the proof visible first. For example, let a saved count rise and then open the collection to reveal the same item. Use words for outcomes the drawing cannot show, unfamiliar controls or distinctions that are easy to miss. Preserve an equivalent text explanation for assistive technology.
 
-Keep the guide’s navigation visually distinct from the controls it depicts. For short sequences, consider dots above the drawing with descriptive accessible names. If a reader needs to jump directly to a named topic, labels can be worth the space. See [Input and timing](references/input.md) for staging several gestures as a carousel.
+Keep the guide’s navigation visually distinct from the controls it depicts. For short sequences, consider a row of dots outside the drawing with descriptive accessible names. If a reader needs to jump directly to a named topic, labels can be worth the space. See [Input and timing](references/input.md) for staging several gestures as a carousel.
+
+## Draw for recognition
+
+Preserve what a control does, where to find it and how it responds. Its exact proportions can change. At the final display size, give the important gesture enough room to read. A small bookmark can stay full size while the surrounding list shrinks to a few strokes. Enlarge a handle, shorten a row or widen a tab if that makes the action clearer. Keep the order, movement direction and relationship between a control and its result intact.
+
+Inspect the brief states too. Leave room around the entire label and badge when a tab lights up. Keep nearby items still through hover, press and selection. Check that the pointer or finger lands on the redrawn target and that its feedback remains visible.
 
 ## Decide what stays real
 
