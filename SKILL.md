@@ -40,7 +40,7 @@ Use one playback owner. Stop work on close, unmount or a hidden page. Cancel obs
 
 Make the illustration inert and omit decorative cues from the accessibility tree. Keep captions, equivalent instructions and real controls accessible, localized and keyboard operable. Avoid repeated announcements on every loop. Give readers the complete instruction even if the animation never runs.
 
-For a working example, open [Field notes](references/field-notes.html) locally. Choose Mouse or Touch and open “How to save.” The real button and the illustration share a face. The input selector is for comparing the example and can stay out of product UI.
+For a working example, open [Field notes](references/field-notes.html) locally. Open “How to use” with a mouse or touchscreen. Follow one note as it unfolds, gets bookmarked and appears under Saved. The real list and the drawing share the expansion motion, bookmark button face and filter labels. Their selections are independent.
 
 ## Prove it works
 

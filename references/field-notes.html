@@ -29,8 +29,7 @@
         padding: 0;
         cursor: pointer;
       }
-      button:focus-visible,
-      input:focus-visible {
+      button:focus-visible {
         outline: 2px solid #347659;
         outline-offset: 3px;
       }
@@ -128,10 +127,30 @@
         gap: 8px;
         color: #627167;
         min-height: 36px;
-        margin-bottom: 3px;
+        min-width: 0;
+        padding: 0 10px;
+        margin-right: -5px;
+        border-radius: 10px;
+        transition:
+          background 0.16s,
+          box-shadow 0.16s;
+      }
+      .find:focus-within {
+        background: white;
+        color: #265740;
+        box-shadow:
+          0 0 0 1.5px #49795e,
+          0 0 0 4px #49795e18;
+      }
+      @media (forced-colors: active) {
+        .find:focus-within {
+          outline: 2px solid Highlight;
+        }
       }
       .find input {
         width: 125px;
+        outline: none;
+        color: #24342b;
         min-width: 0;
         background: transparent;
         border: 0;
@@ -139,7 +158,7 @@
         font-size: 14px;
       }
       .find input::placeholder {
-        color: inherit;
+        color: #627167;
       }
       .entry {
         gap: 18px;
@@ -231,6 +250,31 @@
       .save[aria-pressed='true'] svg {
         fill: currentColor;
       }
+      .fold {
+        display: grid;
+        grid-template-rows: 0fr;
+        opacity: 0;
+      }
+      .fold > div {
+        overflow: hidden;
+        min-height: 0;
+      }
+      .fold.expanded {
+        grid-template-rows: 1fr;
+        opacity: 1;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .fold {
+          transition:
+            grid-template-rows 0.38s cubic-bezier(0.2, 0.8, 0.2, 1),
+            opacity 0.25s;
+        }
+        .entry {
+          transition:
+            padding-bottom 0.38s,
+            border-color 0.25s;
+        }
+      }
       .detail {
         margin: 0;
         padding: 18px 0 22px 128px;
@@ -284,6 +328,7 @@
         font-size: 15px;
         color: #56645e;
         line-height: 1.45;
+        min-height: 1.45em;
         text-wrap: pretty;
       }
       #scene {
@@ -293,17 +338,122 @@
         overflow: hidden;
         border-radius: 12px;
         background: #f0f4f1;
-        height: 188px;
+        height: 241px;
         user-select: none;
         pointer-events: none;
       }
       .sketch {
-        display: grid;
-        gap: 9px;
         position: absolute;
         inset: 0 6%;
-        align-content: center;
-        mask-image: linear-gradient(transparent, #000 29%, #000 71%, transparent);
+        mask-image: linear-gradient(black 80%, transparent);
+      }
+      .sketch .tabs {
+        gap: 17px;
+        border-bottom: 1px solid #d5dfd9;
+        margin: 3px 0 12px;
+      }
+      .sketch .tabs button {
+        min-height: 42px;
+        font-size: 13px;
+      }
+      .sketch .count {
+        font-size: 11px;
+        min-width: 18px;
+        line-height: 18px;
+        background: #dfe9e2;
+      }
+      .sketch button.aimed {
+        color: #205942;
+        background: #dfebe2;
+        border-radius: 6px;
+      }
+      .sketch .down {
+        transform: scale(0.96);
+      }
+      .sheet {
+        background: white;
+        border: 1px solid #dce5df;
+        border-radius: 11px;
+        box-shadow:
+          0 3px 8px #1738270a,
+          0 1px 2px #17382708;
+      }
+      .sheet .illustration {
+        background: none;
+        border: none;
+      }
+      .dummy {
+        margin-top: 9px;
+        transition:
+          opacity 0.25s,
+          transform 0.28s;
+      }
+      .filtered .dummy {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      .sheet .fold .lines {
+        padding: 0 16px 16px;
+        gap: 6px;
+      }
+      .sheet .fold .lines i {
+        height: 5px;
+        width: 100%;
+        background: #dfe8e2;
+      }
+      .sheet .fold .lines i:last-child {
+        width: 63%;
+      }
+      .lines.aimed i,
+      .aimed .lines i {
+        background: #a8bfb2;
+      }
+      .lessons {
+        display: flex;
+        align-items: center;
+        margin-top: 12px;
+        gap: 10px;
+      }
+      .lessons button {
+        font-size: 13px;
+        color: #58665e;
+        min-height: 40px;
+      }
+      .lesson {
+        flex: 1;
+        position: relative;
+        padding: 0 0 5px;
+      }
+      .lesson::after {
+        content: '';
+        position: absolute;
+        inset: auto 0 3px;
+        height: 3px;
+        border-radius: 4px;
+        background: #e4eae6;
+      }
+      .lesson[aria-current] {
+        color: #205942;
+        font-weight: 600;
+      }
+      .lesson[aria-current]::after {
+        background: currentColor;
+      }
+      #pause {
+        width: 36px;
+        border-radius: 50%;
+      }
+      #pause svg {
+        margin: auto;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .dummy {
+          transition: none;
+        }
+        #pause {
+          display: none;
+        }
       }
       .illustration {
         gap: 13px;
@@ -312,11 +462,6 @@
         border-radius: 11px;
         padding: 14px;
         min-height: 76px;
-      }
-      .illustration:nth-child(2) {
-        box-shadow:
-          0 3px 8px #1738270a,
-          0 1px 2px #17382708;
       }
       .illustration svg.land {
         width: 45px;
@@ -443,6 +588,7 @@
           height: 68px;
         }
         .tabs {
+          flex: none;
           gap: 13px;
         }
         .find input {
@@ -493,7 +639,7 @@
           >
             <circle cx="10" cy="10" r="8.2" />
             <path d="M7.6 7.6a2.45 2.45 0 1 1 3.7 2.1Q10 10.4 10 11.6M10 14h.01" /></svg
-          >How to save
+          >How to use
         </button>
       </header>
       <div class="toolbar">
@@ -520,7 +666,7 @@
     </main>
     <dialog id="guide" aria-labelledby="heading" aria-describedby="instruction">
       <div class="titlebar">
-        <h2 id="heading" tabindex="-1" autofocus>How to save</h2>
+        <h2 id="heading" tabindex="-1" autofocus>How to use</h2>
         <button class="close" aria-label="Close">
           <svg
             width="19"
@@ -538,7 +684,22 @@
       </div>
       <p id="instruction"></p>
       <div id="scene" inert aria-hidden="true">
-        <div class="sketch"></div>
+        <div class="sketch">
+          <div class="tabs"></div>
+          <div class="sheet">
+            <div class="illustration">
+              <div class="group" id="reading" style="flex: 1; gap: 12px"></div>
+              <span class="save" id="example"></span>
+            </div>
+            <div class="fold">
+              <div>
+                <span class="lines"><i></i><i></i><i></i></span>
+              </div>
+            </div>
+          </div>
+          <div class="illustration dummy"></div>
+          <div class="illustration dummy"></div>
+        </div>
         <div id="cue" hidden>
           <svg width="24" height="28" viewBox="0 0 24 28">
             <path
@@ -550,6 +711,12 @@
             />
           </svg>
         </div>
+      </div>
+      <div class="lessons" role="group" aria-label="Guide steps">
+        <button class="lesson" aria-label="Read a note by choosing its title">Read</button
+        ><button class="lesson">Save</button
+        ><button class="lesson" aria-label="Find bookmarked notes under Saved">Find</button>
+        <button id="pause" aria-label="Pause guide"></button>
       </div>
     </dialog>
     <script>
@@ -629,7 +796,7 @@
             .map(([title, place, date, body], i) => {
               if ((onlySaved && !saved.has(i)) || !notes[i].join(' ').toLowerCase().includes(search))
                 return ''
-              return `<div class="entry"><button class="open" aria-expanded="false" aria-controls="text${i}">${landscape(i)}<span><span class="meta">${date}</span><span class="name">${title}</span><span class="where">${place}</span></span></button><button class="save" data-id="${i}" aria-label="Save ${title}" aria-pressed="${saved.has(i)}">${saveFace(saved.has(i))}</button></div><p class="detail" hidden id="text${i}">${body}</p>`
+              return `<div class="entry"><button class="open" aria-expanded="false" aria-controls="text${i}">${landscape(i)}<span><span class="meta">${date}</span><span class="name">${title}</span><span class="where">${place}</span></span></button><button class="save" data-id="${i}" aria-label="Save ${title}" aria-pressed="${saved.has(i)}">${saveFace(saved.has(i))}</button></div><div class="fold" inert id="text${i}"><div><p class="detail">${body}</p></div></div>`
             })
             .join('') ||
           '<p class="empty">' + (search ? 'No matching notes.' : 'No saved notes yet.') + '</p>'
@@ -639,8 +806,9 @@
         if (!b) return
         if (b.matches('.open')) {
           const detail = document.getElementById(b.getAttribute('aria-controls'))
-          detail.hidden = !detail.hidden
-          b.setAttribute('aria-expanded', String(!detail.hidden))
+          const expanded = detail.classList.toggle('expanded')
+          detail.inert = !expanded
+          b.setAttribute('aria-expanded', String(expanded))
         } else {
           const id = Number(b.dataset.id)
           if (saved.has(id)) saved.delete(id)
@@ -667,88 +835,134 @@
       const guide = $('#guide'),
         cue = $('#cue'),
         scene = $('#scene')
-      $('.sketch').innerHTML = [false, true, false]
-        .map(
-          (active) =>
-            `<div class="illustration"><svg class="land" viewBox="0 0 44 42"><rect width="44" height="42" fill="#e1ebe4"/><circle cx="31" cy="12" r="5" fill="#fff"/><path d="M0 29L15 14L33 33L44 25V42H0" fill="#adc6b9"/><path d="M0 36Q19 37 44 17V42H0" fill="#86aa98"/></svg><span class="lines"><i></i><i></i></span>${active ? '<span class="save" id="example"></span>' : '<span class="ghost"></span>'}</div>`,
-        )
-        .join('')
+      const drawing = `<svg class="land" viewBox="0 0 44 42"><rect width="44" height="42" fill="#e1ebe4"/><circle cx="31" cy="12" r="5" fill="#fff"/><path d="M0 29L15 14L33 33L44 25V42H0" fill="#adc6b9"/><path d="M0 36Q19 37 44 17V42H0" fill="#86aa98"/></svg><span class="lines"><i></i><i></i></span>`
+      $('#reading').innerHTML = drawing
+      for (const row of document.querySelectorAll('.dummy'))
+        row.innerHTML = drawing + '<span class="ghost"></span>'
+      // Copy the tab faces once. The guide owns its counts and selection.
+      const [allTab, savedTab] = [...document.querySelectorAll('main .tabs button')].map((tab) => {
+        const face = tab.cloneNode(true)
+        face.removeAttribute('id')
+        $('.sketch .tabs').append(face)
+        return face
+      })
       const example = $('#example')
       const reduced = matchMedia('(prefers-reduced-motion:reduce)')
-      let frame, mouse, after
-      function showExample(next) {
-        if (after === next) return
-        after = next
-        example.innerHTML = saveFace(next)
-        example.setAttribute('aria-pressed', String(next))
+      const steps = [...document.querySelectorAll('.lesson')]
+      const pause = $('#pause')
+      const targets = [$('#reading'), example, savedTab]
+      let frame, mouse, verb, index, elapsed, running, previous, manual
+      const stepDuration = 3400
+      function paint(t) {
+        const target = targets[index]
+        const acted = t >= 1460
+        const bookmarked = index > 1 || (index === 1 && acted)
+        const filtered = index === 2 && acted
+        const open = (index === 0 && acted) || index === 1 || (index === 2 && !acted)
+        if (example.getAttribute('aria-pressed') !== String(bookmarked)) {
+          example.innerHTML = saveFace(bookmarked)
+          example.setAttribute('aria-pressed', String(bookmarked))
+          savedTab.querySelector('.count').textContent = Number(bookmarked)
+        }
+        if (savedTab.getAttribute('aria-pressed') !== String(filtered)) {
+          savedTab.setAttribute('aria-pressed', String(filtered))
+          allTab.setAttribute('aria-pressed', String(!filtered))
+          scene.classList.toggle('filtered', filtered)
+        }
+        $('.sheet .fold').classList.toggle('expanded', open)
+        const down = t >= 1280 && !acted
+        target.classList.toggle('down', down)
+        cue.hidden = t >= 2440 || (mouse ? t < 350 : t < 1280 || t >= 1730)
+        if (cue.hidden) {
+          target.classList.remove('aimed')
+          return
+        }
+        const area = scene.getBoundingClientRect(),
+          box = target.getBoundingClientRect()
+        const progress = (from, duration) => Math.min(1, Math.max(0, (t - from) / duration))
+        const ease = (x) => x * x * (3 - 2 * x)
+        const away = mouse ? 1 - ease(progress(400, 630)) + ease(progress(1660, 550)) : 0
+        const aim = index === 1 ? (mouse ? box.right - 22 : box.left + 20) : box.left + box.width * 0.55
+        const x = aim + away * (index === 0 ? 90 : index === 1 ? -102 : 68)
+        const y = box.top + box.height / 2 + (mouse ? 5 : 0) + away * 45
+        target.classList.toggle('aimed', mouse && x >= box.left && x <= box.right && y <= box.bottom)
+        const scale = mouse
+          ? down
+            ? 0.84
+            : 1
+          : 1 - 0.25 * ease(progress(1280, 160)) + 0.32 * ease(progress(1460, 270))
+        const tip = mouse ? 2 : 0
+        cue.style.transformOrigin = tip + 'px ' + tip + 'px'
+        cue.style.transform = `translate(${x - area.left - tip}px,${y - area.top - tip}px) scale(${scale})`
+        cue.style.opacity = mouse
+          ? Math.min(progress(350, 150), 1 - progress(2150, 290))
+          : 1 - progress(1460, 270)
       }
-      function stop() {
+      function setRunning(next) {
+        running = next
         cancelAnimationFrame(frame)
-        cue.hidden = true
-        example.classList.remove('aimed', 'down')
-        showExample(true)
-      }
-      function play() {
-        if (reduced.matches || document.hidden) return stop()
-        const start = performance.now()
-        function tick(now) {
-          if (!guide.open || document.hidden) return stop()
-          const t = now - start
-          if (t > 2440) return stop()
-          const down = t >= 1280 && t < 1460
-          showExample(t >= 1460)
-          example.classList.toggle('down', down)
-          cue.hidden = mouse ? t < 350 : t < 1280 || t >= 1730
-          if (!cue.hidden) {
-            const area = scene.getBoundingClientRect(),
-              box = example.getBoundingClientRect()
-            const progress = (from, duration) => Math.min(1, Math.max(0, (t - from) / duration))
-            const ease = (x) => x * x * (3 - 2 * x)
-            const away = mouse ? 1 - ease(progress(400, 630)) + ease(progress(1660, 550)) : 0
-            const x = (mouse ? box.right - 22 : box.left + 20) - away * 102
-            const y = box.top + box.height / 2 + (mouse ? 7 : 0) + away * 45
-            example.classList.toggle('aimed', mouse && x >= box.left && y <= box.bottom)
-            const scale = mouse
-              ? down
-                ? 0.84
-                : 1
-              : 1 - 0.25 * ease(progress(1280, 160)) + 0.32 * ease(progress(1460, 270))
-            const tip = mouse ? 2 : 0
-            cue.style.transformOrigin = tip + 'px ' + tip + 'px'
-            cue.style.transform = `translate(${x - area.left - tip}px,${y - area.top - tip}px) scale(${scale})`
-            cue.style.opacity = mouse
-              ? Math.min(progress(350, 150), 1 - progress(2150, 290))
-              : 1 - progress(1460, 270)
-          }
+        pause.setAttribute('aria-label', next ? 'Pause guide' : 'Continue guide')
+        pause.innerHTML =
+          '<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="' +
+          (next ? 'M3 2h3v12H3zM10 2h3v12h-3z' : 'M4 2l10 6L4 14z') +
+          '"/></svg>'
+        if (next) {
+          previous = performance.now()
           frame = requestAnimationFrame(tick)
         }
-        showExample(false)
+      }
+      function tick(now) {
+        if (!guide.open || document.hidden) return setRunning(false)
+        elapsed += Math.max(0, now - previous)
+        previous = now
+        if (elapsed >= stepDuration) {
+          if (!manual && index < steps.length - 1) return lesson(index + 1)
+          paint(stepDuration)
+          setRunning(false)
+          pause.setAttribute('aria-label', 'Play guide')
+          return
+        }
+        paint(elapsed)
         frame = requestAnimationFrame(tick)
       }
-      $('#help').onclick = (e) => {
-        mouse = e.pointerType
-          ? e.pointerType === 'mouse'
-          : matchMedia('(hover:hover) and (pointer:fine)').matches
-        cue.classList.toggle('touch', !mouse)
-        const verb = !e.detail ? 'Choose' : mouse ? 'Click' : 'Tap'
-        const [action, collection] = labels.map((label) => {
+      function lesson(n, byHand = false) {
+        index = n
+        manual = byHand
+        elapsed = reduced.matches ? stepDuration : 0
+        for (const target of targets) target.classList.remove('down', 'aimed')
+        steps.forEach((step, i) => {
+          if (i === index) step.setAttribute('aria-current', 'step')
+          else step.removeAttribute('aria-current')
+        })
+        const [save, collection] = labels.map((label) => {
           const word = document.createElement('strong')
           word.textContent = label
           return word
         })
-        $('#instruction').replaceChildren(
-          verb + ' ',
-          action,
-          ' on a note. You’ll find it under ',
-          collection,
-          '.',
-        )
+        const captions = [
+          [verb + ' a title to read the note.'],
+          [verb + ' ', save, ' to bookmark the note.'],
+          [verb + ' ', collection, ' to find it again.'],
+        ]
+        $('#instruction').replaceChildren(...captions[index])
+        paint(elapsed)
+        pause.disabled = reduced.matches
+        setRunning(!reduced.matches)
+      }
+      steps.forEach((step, i) => (step.onclick = () => lesson(i, true)))
+      pause.onclick = () => (elapsed >= stepDuration ? lesson(0) : setRunning(!running))
+      $('#help').onclick = (e) => {
+        mouse = e.pointerType
+          ? e.pointerType === 'mouse'
+          : matchMedia('(hover:hover) and (pointer:fine)').matches
+        verb = !e.detail ? 'Choose' : mouse ? 'Click' : 'Tap'
+        cue.classList.toggle('touch', !mouse)
         guide.showModal()
-        play()
+        lesson(0)
       }
       $('.close').onclick = () => guide.close()
       guide.onclose = () => {
-        if (!guide.open) stop()
+        if (!guide.open) setRunning(false)
       }
       guide.onclick = (e) => {
         if (e.target === guide) {
@@ -758,10 +972,10 @@
         }
       }
       document.addEventListener('visibilitychange', () => {
-        if (document.hidden && guide.open) stop()
+        if (document.hidden && guide.open) setRunning(false)
       })
       reduced.onchange = () => {
-        if (guide.open) stop()
+        if (guide.open) lesson(index, true)
       }
     </script>
   </body>
