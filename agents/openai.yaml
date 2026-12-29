@@ -1,0 +1,4 @@
+interface:
+  display_name: "Interface Illustration"
+  short_description: "Create animated UI guides that stay in sync with the product"
+  default_prompt: "Use $interface-illustration to teach one feature with a simplified, animated version of its real controls for mouse and touch."
